@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!--
+Demo page for XSS workshop
+
+PGCM - (c) 2025 - GPLv3
+
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} </title>
+    <link rel="stylesheet" href="{{ url_for('prefixed.static', filename='style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('prefixed.static',
+               filename='favicon.png') }}">
+  </head>
+  <body>
+    <div class="container">
+      <div class="column">
+        {% block content %}{% endblock %}
+      </div>
+      <div class="column">
+        <a href="{{ url_for('prefixed.reflected') }}">Reflected XSS</a>
+        <a href="{{ url_for('prefixed.reflected_safe') }}">Safe (Reflected)</a>
+        <a href="{{ url_for('prefixed.persistent') }}">Persistent XSS</a>
+        <a href="{{ url_for('prefixed.persistent_safe') }}">Safe persistent</a>
+        <a href="{{ url_for('prefixed.dom') }}">DOM XSS</a>
+        <a href="{{ url_for('prefixed.dom_safe_csp') }}">DOM with a CSP</a>
+        <a href="{{ url_for('prefixed.csp') }}">CSP Challenge</a>
+      </div>
+    </div>
+    <div id="result" class="output">{{ raw | safe }}{{ output }}</div>
+    <div id="footer">PGCM - Built with Flask / JavaScript</div>
+  </body>
+</html>

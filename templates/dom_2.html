@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+ <h2>DOM XSS</h1>
+    <form id="searchForm">
+        <input type="text" id="searchInput" placeholder="Enter search term">
+        <button type="submit">Search</button>
+    </form>
+    <div id="results"></div>
+
+    <script>
+     // Helper function: Automatically reload page when fragment changes
+     window.addEventListener('hashchange', () => {
+       location.reload();
+     });
+
+     // Read URL fragment
+     function displayResults() {
+       const fragment = decodeURIComponent(window.location.hash.slice(1));
+       const resultsDiv = document.getElementById('results');
+       // Set as textContent instead of innerHtml
+       resultsDiv.textContent = fragment;
+     }
+
+     // Handle form submission
+     document.getElementById('searchForm').addEventListener('submit', function(e) {
+       e.preventDefault();
+       const searchTerm = document.getElementById('searchInput').value;
+
+       // Append search term to URL fragment
+       window.location.hash = searchTerm;
+     });
+
+     displayResults();
+    </script>
+    {% endblock %}

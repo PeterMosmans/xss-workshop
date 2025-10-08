@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<p>Modify the Content Security Policy in such a way, that:
+  <ul>
+    <li>the image <code>https://extract.pw/wht-small.jpg</code> loads</li>
+    <li>the inline script executes</li>
+    <li><code>https://extract.pw/examples/script-1.js</code> loads</li>
+  </ul>
+</p>
+
+<form method="POST">
+  <textarea name="csp_value">{{ output }}</textarea>
+  <button type="submit">Set CSP</button>
+</form>
+
+The current active Content Security Policy can be seen below.
+
+<div class="test-area">
+  <p>Click the button to test the inline script</p>
+  <button id="test-btn">test inline script</button>
+  <p id="msg"></p>
+
+  <script>
+   document.getElementById('test-btn').addEventListener('click', function() {
+     document.getElementById('msg').textContent = 'Inline script executed!';
+   });
+  </script>
+
+  <img src="https://extract.pw/wht-small.jpg" alt="Here should be an image">
+
+  <script>
+   // Try loading external script
+   var extScript = document.createElement('script');
+   extScript.src = 'https://extract.pw/examples/script-2.js';
+   extScript.onload = function() {
+     console.log('External script allowed and loaded');
+   };
+   extScript.onerror = function() {
+     console.log('External script blocked by the current Content Security Policy');
+   };
+   document.body.appendChild(extScript);
+  </script>
+
+  <script src="https://extract.pw/examples/script-1.js"></script>
+
+  <p>
+    See <a href="https://content-security-policy.com" target="_blank"
+           rel="noopener noreferrer">https://content-security-policy.com</a> for more hints.
+  </p>
+
+</div>
+
+{% endblock %}

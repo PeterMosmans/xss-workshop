@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form method="post">
+    <input name="message" placeholder="Enter message">
+    <button type="submit">Submit</button>
+</form>
+<hr>
+<h3>Messages:</h3>
+<ul>
+  {% for msg in messages %}
+  <!-- Explicitly disable automatic output encoding -->
+  <li>{{ msg | safe }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

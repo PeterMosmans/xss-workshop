@@ -1,0 +1,13 @@
+---
+networks:
+  default:
+    external:
+      name: ${NGINX_NETWORK}
+
+services:
+  xss-demo:
+    container_name: xss-demo
+    restart: unless-stopped
+    env_file:
+      - .env
+    build: .
